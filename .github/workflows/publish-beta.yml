@@ -1,0 +1,17 @@
+name: publish-beta-20261219
+on:
+  push:
+    branches: [publish-beta-20261219]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Manager and Chef beta prereleases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create manager-beta-v2.3.38 Manager-beta-2.3.38.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Manager beta 2.3.38" --notes "Manager beta 2.3.38 (172), dev only. Notification tap opens exact card in highlighted bottom sheet. SHA-256 e2967cf7e01a25e8e4533422913e56d370c54e4455be927ab6b656bd9bcd8ada"
+          gh release create chef-beta-v1.0.92 KDS-beta-1.0.92.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Chef beta 1.0.92" --notes "Chef beta 1.0.92 (94), dev only. Notification tap opens exact KOT card in highlighted bottom sheet. SHA-256 63b3edbc30008569befdc89e74aef8788c88f34e843e9c05f255a213b41c9c7c"
